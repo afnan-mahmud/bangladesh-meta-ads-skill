@@ -1,0 +1,20 @@
+# Dev / repo files not needed in the published npm package
+.github/
+.gitignore
+.npmignore
+CONTRIBUTING.md
+CHANGELOG.md
+*.log
+node_modules/
+tmp/
+test-install/
+.vscode/
+.idea/
+.DS_Store
+
+# Keep these (do not ignore):
+# - bin/
+# - skill/
+# - README.md
+# - LICENSE
+# - package.json

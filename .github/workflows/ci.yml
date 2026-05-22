@@ -1,0 +1,83 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-installer:
+    name: Test installer on ${{ matrix.os }} / Node ${{ matrix.node }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        node: [16, 18, 20, 22]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node ${{ matrix.node }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Print versions
+        run: |
+          node --version
+          npm --version
+
+      - name: Show help
+        run: node bin/install.js --help
+
+      - name: Print version
+        run: node bin/install.js --version
+
+      - name: Dry-run install
+        run: node bin/install.js --dry-run --path ./_test_target
+
+      - name: Real install (custom path, force)
+        run: node bin/install.js --force --path ./_test_target
+
+      - name: Verify installed files exist
+        shell: bash
+        run: |
+          test -f ./_test_target/SKILL.md
+          test -f ./_test_target/references/bd_benchmarks.md
+          test -f ./_test_target/references/bd_seasonality.md
+          test -f ./_test_target/references/diagnosis_playbook.md
+          test -f ./_test_target/references/optimization_playbook.md
+          test -f ./_test_target/references/scaling_playbook.md
+          test -f ./_test_target/references/creative_playbook.md
+          test -f ./_test_target/references/report_templates.md
+          echo "✓ All skill files present"
+
+      - name: Uninstall
+        run: node bin/install.js --uninstall --force --path ./_test_target
+
+      - name: Verify uninstalled
+        shell: bash
+        run: |
+          if [ -d "./_test_target" ]; then
+            echo "✗ Target dir still exists after uninstall"
+            exit 1
+          fi
+          echo "✓ Uninstall successful"
+
+  markdown-lint:
+    name: Markdown sanity check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check markdown files exist and are non-empty
+        run: |
+          for f in skill/SKILL.md skill/references/*.md README.md CONTRIBUTING.md CHANGELOG.md LICENSE; do
+            if [ ! -s "$f" ]; then
+              echo "✗ Missing or empty: $f"
+              exit 1
+            fi
+            echo "✓ $f"
+          done

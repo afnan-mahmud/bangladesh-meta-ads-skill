@@ -1,0 +1,51 @@
+{
+  "name": "bangladesh-meta-ads-skill",
+  "version": "1.0.0",
+  "description": "A Claude AI skill for analyzing, diagnosing, optimizing, and scaling Meta (Facebook/Instagram) Ads campaigns specifically for Bangladesh-based businesses. Built with BD market benchmarks, seasonality patterns, and F-commerce realities.",
+  "bin": {
+    "bangladesh-meta-ads-skill": "./bin/install.js"
+  },
+  "main": "./bin/install.js",
+  "scripts": {
+    "test": "node bin/install.js --dry-run",
+    "postinstall": "echo '\\n✅ bangladesh-meta-ads-skill installed!\\n   Run: npx bangladesh-meta-ads-skill\\n'"
+  },
+  "files": [
+    "bin/",
+    "skill/",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "claude",
+    "claude-skill",
+    "claude-ai",
+    "anthropic",
+    "meta-ads",
+    "facebook-ads",
+    "instagram-ads",
+    "bangladesh",
+    "ecommerce",
+    "f-commerce",
+    "digital-marketing",
+    "ads-optimization",
+    "bd-ecommerce"
+  ],
+  "author": {
+    "name": "Afnan",
+    "url": "https://github.com/afnan-mahmud"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/afnan-mahmud/bangladesh-meta-ads-skill.git"
+  },
+  "bugs": {
+    "url": "https://github.com/afnan-mahmud/bangladesh-meta-ads-skill/issues"
+  },
+  "homepage": "https://github.com/afnan-mahmud/bangladesh-meta-ads-skill#readme",
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "dependencies": {}
+}
